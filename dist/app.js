@@ -56,7 +56,7 @@ function home() {
       <p>Pick a big book and read it to Mom.<br> Then it’s her turn to play!</p>
       <a class="btn primary" href="#bookshelf">${icon("book")}Choose a book</a></div>
     </section>
-    <section id="bookshelf" aria-labelledby="shelf-title"><div class="section-head"><div class="shelf-title"><span class="shelf-mark">${icon("library")}</span><h2 id="shelf-title" tabindex="-1">Our bookshelf</h2></div><span class="count">3 big books</span></div>
+    <section id="bookshelf" aria-labelledby="shelf-title"><div class="section-head"><div class="shelf-title"><span class="shelf-mark">${icon("library")}</span><h2 id="shelf-title" tabindex="-1">Our bookshelf</h2></div><span class="count">${books.length} big books</span></div>
     <div class="shelf-grid">${books.map(shelfCard).join("")}</div></section></div>`;
 }
 function guide() {
