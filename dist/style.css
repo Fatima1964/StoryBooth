@@ -144,6 +144,9 @@ body:has(.reading) > :is(.site-header,footer){display:none}
   letter-spacing:.002em;text-wrap:balance;
 }
 .turns{grid-column:1/-1;grid-row:3;margin-top:5px}
+/* Keep the page turn reachable beside Netlify's fixed hosting badge. */
+@media(min-width:720px){body:has(#nl-badge-frame) .reading .turns{padding-inline-end:184px}}
+@media(max-width:719px){body:has(#nl-badge-frame) .wrap.reading{padding-bottom:max(60px,env(safe-area-inset-bottom))}}
 .dots{display:flex;gap:6px}.dots i{background:#c9cfbf;border-radius:50%;width:9px;height:9px}.dots i.active{width:21px;border-radius:10px;background:var(--book)}
 .big-screen .site-header,.big-screen footer{display:none}
 .big-screen .activity{width:min(96%,1450px);max-width:1450px}
