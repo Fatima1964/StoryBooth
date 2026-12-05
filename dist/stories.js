@@ -20,32 +20,32 @@ const books = [
   {
     id: "hats", title: "The Hats", color: "#225c88", tint: "#e2edf6",
     pages: [
-      ["Sam has a hat.", "Sam tips his blue hat. Tess stands nearby in a straw hat with a red ribbon."],
-      ["Tess has a hat.", "Tess shows Sam the red ribbon on her yellow straw hat."],
-      ["The hats!", "A gust lifts both hats into the air. Sam and Tess reach for them."],
-      ["Sam has Tess’s hat!", "Sam catches Tess’s yellow straw hat and wears it on his curls."],
-      ["Tess has Sam’s hat!", "Tess wears Sam’s blue hat above her two braids."],
-      ["They like the hats!", "Sam and Tess grin at each other, each wearing the other’s hat."]
+      ["Sam has a hat.", "Sam tips his blue hat. Noor stands nearby in a straw hat with a red ribbon."],
+      ["Noor has a hat.", "Noor shows Sam the red ribbon on her yellow straw hat."],
+      ["The hats!", "A gust lifts both hats into the air. Sam and Noor reach for them."],
+      ["Sam has Noor’s hat!", "Sam catches Noor’s yellow straw hat and wears it on his curls."],
+      ["Noor has Sam’s hat!", "Noor wears Sam’s blue hat above her two braids."],
+      ["They like the hats!", "Sam and Noor grin at each other, each wearing the other’s hat."]
     ],
-    question: "Sam has Tess’s hat. Tess has …",
+    question: "Sam has Noor’s hat. Noor has …",
     options: ["Dad’s hat", "the mat", "Sam’s hat"], answer: 2,
-    feedback: "Tess has Sam’s hat!",
+    feedback: "Noor has Sam’s hat!",
     sequence: [{page: 0, label: "Sam has a hat."}, {page: 2, label: "The hats!"}, {page: 5, label: "They like the hats!"}]
   },
   {
     id: "ted", title: "Ted Sat!", color: "#98522e", tint: "#f7e7cf",
     pages: [
-      ["I am Tess.", "Tess points to herself beside Ted, her floppy-eared puppy.", "Tess"],
+      ["I am Noor.", "Noor points to herself beside Ted, her floppy-eared puppy.", "Noor"],
       ["Ted is at the mat.", "Ted waits at the edge of the checkered mat by the kitchen door."],
-      ["Come, Ted!", "Tess beckons to Ted, who trots toward her.", "Tess"],
-      ["Ted sat!", "Ted sits up on his haunches in front of Tess."],
-      ["Can I, Dad?", "Tess asks Dad for a turn feeding Ted. Dad holds the puppy’s blue bowl.", "Tess"],
-      ["Tess fed Ted.", "Tess lowers the blue bowl so Ted can eat his food."],
-      ["They are a mess!", "Ted licks Tess’s cheek. They both have little spots of dog food on their faces."]
+      ["Come, Ted!", "Noor beckons to Ted, who trots toward her.", "Noor"],
+      ["Ted sat!", "Ted sits up on his haunches in front of Noor."],
+      ["Can I, Dad?", "Noor asks Dad for a turn feeding Ted. Dad holds the puppy’s blue bowl.", "Noor"],
+      ["Noor fed Ted.", "Noor lowers the blue bowl so Ted can eat his food."],
+      ["They are a mess!", "Ted licks Noor’s cheek. They both have little spots of dog food on their faces."]
     ],
-    question: "Tess fed …",
+    question: "Noor fed …",
     options: ["Ted", "Dad", "Sam"], answer: 0,
-    feedback: "Tess fed Ted!",
+    feedback: "Noor fed Ted!",
     sequence: [{page: 1, label: "Ted is at the mat."}, {page: 3, label: "Ted sat!"}, {page: 6, label: "They are a mess!"}]
   },
   {
