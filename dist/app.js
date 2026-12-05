@@ -43,7 +43,7 @@ function stageTheme(book) {
 function shelfCard(book) {
   return `<a class="book-card" href="#read/${book.id}/1" data-start="${book.id}" style="${stageTheme(book)}" aria-label="Read ${book.title}">
     <div class="cover"><img src="${art(book, 0)}" alt="${book.pages[0][1]}" width="640" height="640"><i class="binding" aria-hidden="true"></i><i class="ribbon" aria-hidden="true">${icon("star")}</i></div>
-    <div class="card-body"><h3>${book.title}</h3><div class="book-meta"><span>${icon("page")}4 pages</span><i></i><span>${icon("game")}2 activities</span></div><span class="open-book">${icon("book")}</span></div>
+    <div class="card-body"><h3>${book.title}</h3><div class="book-meta"><span>${icon("page")}${book.pages.length} pages</span><i></i><span>${icon("game")}2 activities</span></div><span class="open-book">${icon("book")}</span></div>
   </a>`;
 }
 function home() {
@@ -100,11 +100,11 @@ function exitScreen() {
 }
 function reader(book, index) {
   const last = index === book.pages.length - 1;
-  const page = book.pages[index];
+  const [sentence, description, speaker] = book.pages[index];
   return `<div class="wrap reading" style="${stageTheme(book)}">${controls()}
     <div class="reader-title"><h1>${book.title}</h1><span class="page-counter">Page ${index + 1} of ${book.pages.length}</span></div>
-    <article class="spread" aria-label="Story page ${index + 1}"><div class="picture-page"><img width="640" height="640" src="${art(book,index)}" alt="${page[1]}"></div>
-      <div class="words-page"><div class="page-ornament" aria-hidden="true">${icon("star")}</div><p class="sentence">${page[0]}</p><span class="folio" aria-hidden="true">${index + 1}</span></div></article>
+    <article class="spread" aria-label="Story page ${index + 1}"><div class="picture-page"><img width="640" height="640" src="${art(book,index)}" alt="${description}"></div>
+      <div class="words-page">${speaker ? `<span class="speaker">${icon("speak")} ${speaker}</span>` : `<div class="page-ornament" aria-hidden="true">${icon("star")}</div>`}<p class="sentence">${sentence}</p><span class="folio" aria-hidden="true">${index + 1}</span></div></article>
     <div class="turns"><button class="btn light" type="button" data-previous ${index === 0 ? "disabled" : ""}>${icon("left")}Back</button>
       <div class="dots" aria-hidden="true">${book.pages.map((_, i) => `<i class="${i === index ? "active" : ""}"></i>`).join("")}</div>
       <a class="btn primary" id="next" href="${last ? "#play/" + book.id + "/1" : "#read/" + book.id + "/" + (index + 2)}">${last ? icon("heart") + "Mom’s turn" : "Next page" + icon("right")}</a></div></div>`;
@@ -134,8 +134,9 @@ function activity(book, task) {
     <a class="back-story" href="#read/${book.id}/1">${icon("book")}Look at the story</a></div>`;
 }
 function completed(book) {
+  const lastPage = book.pages.length - 1;
   return `<div class="wrap ending" style="${stageTheme(book)}"><article class="end-board"><div class="awning" aria-hidden="true"></div>
-    <img class="end-picture" src="${art(book, 3)}" width="320" height="320" alt="${book.pages[3][1]}">
+    <img class="end-picture" src="${art(book, lastPage)}" width="320" height="320" alt="${book.pages[lastPage][1]}">
     <div class="end-text"><span class="ticket">${icon("check")}Story complete</span><h1>You did it together!</h1>
     <p>You read <strong>${book.title}</strong> to Mom. She finished both activities. Time for a high five!</p>
     <div class="end-actions"><a href="#bookshelf" class="btn primary" data-new-family>${icon("library")}Back to bookshelf</a><a href="#read/${book.id}/1" class="btn light" data-start="${book.id}">${icon("replay")}Read again</a></div></div></article></div>`;
@@ -143,13 +144,17 @@ function completed(book) {
 let screen = {};
 function render(moveFocus = true) {
   const [route = "", id, step] = location.hash.slice(1).split("/");
+  if (id === "pip" && ["read", "play", "done"].includes(route)) {
+    location.replace("#read/sam-pet/1");
+    return;
+  }
   const book = books.find(b => b.id === id);
   let content, title = "Storytime Booth", active = "books";
   screen = {route, book, step:Number(step)};
-  if (book && route === "read" && [1,2,3,4].includes(Number(step))) {
+  if (book && route === "read" && Number.isInteger(screen.step) && screen.step >= 1 && screen.step <= book.pages.length) {
     content = reader(book, Number(step)-1);
     title = book.title + " · Page " + step;
-    if (Number(step) < 4) { const preload = new Image(); preload.src = art(book, Number(step)); }
+    if (screen.step < book.pages.length) { const preload = new Image(); preload.src = art(book, screen.step); }
   } else if (book && route === "play" && ["1","2"].includes(step)) {
     if (step === "2" && progress(book).answer !== book.answer) { location.replace("#play/"+id+"/1"); return; }
     content = activity(book, Number(step)); title = "Mom’s turn · " + book.title;

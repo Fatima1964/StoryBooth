@@ -1,16 +1,21 @@
 const books = [
   {
-    id: "pip", title: "Pip and the Puddle", color: "#157367", tint: "#e0efdb",
+    id: "sam-pet", title: "Sam Has a Pet", color: "#157367", tint: "#e0efdb",
     pages: [
-      ["I see a puddle.", "Pip, a yellow duckling, looks down at a blue puddle."],
-      ["I jump in.", "Pip jumps high above the puddle."],
-      ["Splash, splash, splash!", "Water splashes around Pip as he lands."],
-      ["I swim with Mom.", "Pip and his mom swim side by side."]
+      ["Sam has a pet.", "Sam holds his ginger-and-white kitten. Two other boys, three girls, and Dad gather around them."],
+      ["The pet is a cat.", "The little ginger cat peeks out of Sam’s arms."],
+      ["The cat is on the mat.", "The cat sits in the middle of a teal and cream mat."],
+      ["Look at Dad.", "Three children look at Dad as he holds a tangle of yarn."],
+      ["I am mad.", "Dad frowns and holds the tangled yarn.", "Dad"],
+      ["Come, Dad!", "Sam calls Dad over to see the cat on the mat.", "Sam"],
+      ["I can pet the cat!", "Sam kneels and gently strokes the cat’s back.", "Sam"],
+      ["I can see and I like the cat.", "Dad crouches beside Sam and holds his hand out to the cat.", "Dad"],
+      ["Dad is happy!", "Dad smiles with the cat in his arms and the six children around him."]
     ],
-    question: "Who swims with Pip?",
-    options: ["His dad", "His mom", "His friend"], answer: 1,
-    feedback: "Yes! Pip swims with his mom.",
-    sequence: [{page: 0, label: "See the puddle"}, {page: 1, label: "Jump in"}, {page: 3, label: "Swim with Mom"}]
+    question: "Where does the cat sit?",
+    options: ["On the bed", "On the mat", "In a box"], answer: 1,
+    feedback: "Yes! The cat sits on the mat.",
+    sequence: [{page: 2, label: "The cat is on the mat."}, {page: 4, label: "Dad is mad."}, {page: 8, label: "Dad is happy!"}]
   },
   {
     id: "sam", title: "Sam’s Little Seed", color: "#b85339", tint: "#fae4cd",
