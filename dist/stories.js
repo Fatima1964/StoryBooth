@@ -8,7 +8,7 @@ const books = [
       ["Look at Dad.", "Three children look at Dad as he holds a tangle of yarn."],
       ["I am mad.", "Dad frowns and holds the tangled yarn.", "Dad"],
       ["Come, Dad!", "Sam calls Dad over to see the cat on the mat.", "Sam"],
-      ["I can pet the cat!", "Sam kneels and gently strokes the cat’s back.", "Sam"],
+      ["I can pat the cat!", "Sam kneels and gently strokes the cat’s back.", "Sam"],
       ["I can see and I like the cat.", "Dad crouches beside Sam and holds his hand out to the cat.", "Dad"],
       ["Dad is happy!", "Dad smiles with the cat in his arms and the six children around him."]
     ],
